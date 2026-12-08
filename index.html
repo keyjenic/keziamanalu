@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kezia Manalu · Portofolio</title>
+<meta name="claude:search" content="Website portofolio pribadi Social Media Specialist dan Content Creator bergaya agency Gen Z. Pengunjung menjelajahi pengalaman magang, kartu karya bento berisi reels, postingan, podcast, dan foto MC, lalu membuka detail tiap karya. Desain magenta dan kuning dengan stiker, teks berjalan, dan bayangan tegas.">
+<meta name="description" content="Portofolio Social Media Specialist & Content Creator">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="draft" id="draft" hidden>
+  <span>Mode draf: <b id="todoCount">0</b> bagian bertanda <mark class="todo-chip">Lengkapi</mark> masih perlu diisi di <code>content.js</code>.</span>
+  <button type="button" id="draftClose" aria-label="Tutup pemberitahuan">Tutup</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" id="brand">Portofolio</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" class="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact" class="menu-cta">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero band">
+    <div class="hero-text">
+      <p class="status"><i></i><span id="heroStatus"></span></p>
+      <p class="hello">Halo, aku <span id="heroName"></span></p>
+      <h1 id="heroRole">Social Media Specialist &amp; Content Creator</h1>
+      <p class="lead" id="heroIntro"></p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#projects">Lihat karya</a>
+        <a class="btn btn-line" id="heroCv" href="#contact">Lihat CV</a>
+      </div>
+      <p class="loc" id="heroLoc"></p>
+    </div>
+    <div class="phone-wrap">
+      <span class="stk stk-1">ex-intern @ Simetrie</span>
+      <span class="stk stk-2">ex-intern @ Pansus</span>
+      <span class="scrawl">tap salah satu ↓</span>
+      <div class="phone" aria-label="Pratinjau karya bergaya feed media sosial">
+        <div class="phone-top"><span class="avatar" id="phoneAvatar"></span><div><b id="phoneHandle"></b><small>Portofolio konten</small></div></div>
+        <div class="phone-bio">
+          <div><b id="phoneCount"></b><small>karya</small></div>
+          <div><b id="phoneExp"></b><small>pengalaman</small></div>
+        </div>
+        <div class="feed" id="phoneFeed"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <section id="about" class="band about">
+    <div class="about-photo" id="aboutPhoto"></div>
+    <div class="about-body">
+      <h2>Tentang aku</h2>
+      <div id="aboutText"></div>
+      <div class="facts" id="facts"></div>
+      <h3>Keahlian</h3>
+      <ul class="chips" id="skills"></ul>
+      <h3>Tools</h3>
+      <p id="tools"></p>
+    </div>
+  </section>
+
+  <section id="experience" class="band exp">
+    <div class="sec-head">
+      <h2>Agency era &amp; pengalaman</h2>
+      <p>Diurutkan dari yang paling relevan untuk social media dan konten.</p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="projects" class="band projects">
+    <div class="sec-head">
+      <h2>Karya pilihan</h2>
+      <p>Ketuk kartu untuk melihat detail, foto, dan tautan aslinya.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </section>
+
+  <section id="writing" class="band writing">
+    <div class="sec-head">
+      <h2>Tulisan yang sudah terbit</h2>
+      <p>Artikel dan publikasi dengan namaku sebagai penulis.</p>
+    </div>
+    <div class="articles" id="articles"></div>
+  </section>
+
+  <section id="contact" class="band contact">
+    <h2>Siap masuk tim kamu.</h2>
+    <p class="lead">Terbuka untuk posisi Social Media Specialist dan Content Creator.</p>
+    <div class="contact-row" id="contactRow"></div>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="foot band">
+  <span id="footName"></span>
+  <a href="#home">Kembali ke atas</a>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="x" type="button" data-close aria-label="Tutup detail">Tutup</button>
+    <div class="sheet-media" id="mMedia"></div>
+    <div class="sheet-body">
+      <p class="tag" id="mCat"></p>
+      <h2 id="mTitle"></h2>
+      <p class="sub" id="mSub"></p>
+      <div id="mContent"></div>
+      <div class="sheet-nav">
+        <button type="button" class="btn btn-line" id="mPrev">Sebelumnya</button>
+        <button type="button" class="btn btn-line" id="mNext">Berikutnya</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
